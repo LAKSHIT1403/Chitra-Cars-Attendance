@@ -1,0 +1,229 @@
+/* Inter substitutes for the proprietary SoDoSans (see DESIGN.md "Known Gaps"). */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens — Starbucks-inspired system (DESIGN.md), scoped to what an
+   internal attendance tool needs: the four-tier green system, warm-cream
+   canvas, pill buttons, card style, soft layered shadows.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Four-tier green system — each mapped to a surface role */
+  --color-brand: #006241;        /* Starbucks Green — headings, dominant brand */
+  --color-accent: #00754a;       /* Green Accent — primary CTAs */
+  --color-house: #1e3932;        /* House Green — dark feature bands, footer */
+  --color-uplift: #2b5148;       /* decorative accents */
+  --color-mint: #d4e9e2;         /* pale green utility / valid-state tint */
+
+  /* Gold — Rewards ceremony only; here it accents "worked on off day" */
+  --color-gold: #cba258;
+  --color-gold-light: #dfc49d;
+  --color-gold-lightest: #faf6ee;
+  --color-gold-ink: #8a6d2f;
+
+  /* Warm surfaces — cream canvas is load-bearing; never pure white pages */
+  --color-canvas: #f2f0eb;       /* Neutral Warm — primary page canvas */
+  --color-ceramic: #edebe9;      /* zone separators / soft washes */
+  --color-card: #ffffff;
+  --color-neutral-cool: #f9f9f9;
+
+  /* Text — never pure black on light; warm 87%/58% inks */
+  --color-ink: rgba(0, 0, 0, 0.87);
+  --color-ink-soft: rgba(0, 0, 0, 0.58);
+  --color-ink-on-dark: #ffffff;
+  --color-ink-on-dark-soft: rgba(255, 255, 255, 0.7);
+
+  /* Semantic */
+  --color-danger: #c82014;
+  --color-danger-tint: #fdecea;
+  --color-warning: #fbbc05;
+
+  /* Typography — Inter stands in for SoDoSans, tight tracking */
+  --font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Radius — 50px full-pill buttons, 12px cards */
+  --radius-pill: 50px;
+  --radius-card: 12px;
+
+  /* Elevation — whisper-soft layered shadows, never one heavy drop */
+  --shadow-card: 0 0 0.5px rgba(0, 0, 0, 0.14), 0 1px 1px rgba(0, 0, 0, 0.24);
+  --shadow-nav: 0 1px 3px rgba(0, 0, 0, 0.1), 0 2px 2px rgba(0, 0, 0, 0.06),
+    0 0 2px rgba(0, 0, 0, 0.07);
+  --shadow-float: 0 0 6px rgba(0, 0, 0, 0.24), 0 8px 12px rgba(0, 0, 0, 0.14);
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.016em;
+  }
+}
+
+@layer components {
+  /* Universal pill button + signature scale(0.95) active press */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: var(--radius-pill);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+  }
+  .btn:active {
+    transform: scale(0.95);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background-color: var(--color-accent);
+    color: #fff;
+    border-color: var(--color-accent);
+  }
+  .btn-outline {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: transparent;
+  }
+  .btn-danger {
+    background-color: var(--color-danger);
+    color: #fff;
+    border-color: var(--color-danger);
+  }
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-ink);
+    border-color: transparent;
+  }
+  .btn-ghost:hover {
+    background: var(--color-ceramic);
+  }
+  /* White-on-green for use over House-green bands */
+  .btn-on-dark {
+    background: #fff;
+    color: var(--color-accent);
+    border-color: #fff;
+  }
+  .btn-lg {
+    padding: 0.85rem 1.5rem;
+    font-size: 1rem;
+  }
+  .btn-block {
+    width: 100%;
+  }
+
+  /* Content card — white on cream, 12px, soft dual shadow */
+  .card {
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+    padding: 1rem;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Inputs — floating-label feel simplified; label above field */
+  .field-label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-ink-soft);
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.01em;
+  }
+  .input {
+    width: 100%;
+    border: 1px solid #d6dbde;
+    border-radius: 8px;
+    padding: 0.6rem 0.75rem;
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--color-ink);
+    background: #fff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(0, 117, 74, 0.12);
+  }
+
+  /* Status badges — one per resolved day status */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border-radius: var(--radius-pill);
+    padding: 0.2rem 0.65rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+  }
+  .badge-present { background: var(--color-mint); color: var(--color-brand); }
+  .badge-absent  { background: var(--color-danger-tint); color: var(--color-danger); }
+  .badge-leave   { background: var(--color-gold-lightest); color: var(--color-gold-ink); }
+  .badge-off     { background: var(--color-ceramic); color: var(--color-ink-soft); }
+  .badge-holiday { background: #e7efec; color: var(--color-house); }
+  .badge-unmarked{
+    background: var(--color-neutral-cool);
+    color: var(--color-ink-soft);
+    border: 1px dashed #c9c9c4;
+  }
+  .badge-late    { background: #fff4d6; color: #7a5c00; }
+  .badge-gold    { background: var(--color-gold-lightest); color: var(--color-gold-ink); border: 1px solid var(--color-gold-light); }
+
+  /* Top navigation bar */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #fff;
+    box-shadow: var(--shadow-nav);
+  }
+
+  /* Simple spinner */
+  .spinner {
+    width: 1.1em;
+    height: 1.1em;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Skeleton shimmer for loading cards */
+  .skeleton {
+    background: linear-gradient(90deg, #eceae5 25%, #f4f2ee 37%, #eceae5 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+    border-radius: 8px;
+  }
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+  }
+}

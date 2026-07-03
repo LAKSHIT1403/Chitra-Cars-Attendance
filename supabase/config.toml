@@ -1,0 +1,10 @@
+# Supabase CLI config. Link with:
+#   npx supabase link --project-ref zpowfnliwolihqabause
+# Then apply migrations with:
+#   npx supabase db push
+project_id = "zpowfnliwolihqabause"
+
+[db]
+# Local shadow DB port (only used for `supabase start` / local dev)
+port = 54322
+major_version = 15
